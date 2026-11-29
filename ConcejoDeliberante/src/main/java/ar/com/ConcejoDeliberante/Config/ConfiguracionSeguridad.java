@@ -20,8 +20,7 @@ public class ConfiguracionSeguridad {
 
 		http.authorizeHttpRequests(autorizacion -> autorizacion
 
-				.requestMatchers("/login", "/resourse/**", "/resources/**", "/css/**", "/js/**", "/img/**",
-						"/webjars/**")
+				.requestMatchers("/login", "/resourse/**", "/resources/**","/css/**", "/js/**", "/img/**", "/altaConcejal","/altaSecretaria", "/guardarConcejal", "/guardarSecretaria")
 				.permitAll()
 
 				.requestMatchers("/").hasAnyAuthority("concejal", "secretaria")

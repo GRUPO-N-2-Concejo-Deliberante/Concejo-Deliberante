@@ -18,6 +18,7 @@
 	<title>Document</title>
 
 </head>
+
 <body class="container"
 	style="background-color:rgb(71, 0, 0); background-image:url('/img/LasLajitas.jpeg'); background-size:cover;">
 	<nav th:fragment="inicio" class="navbar">
@@ -55,11 +56,7 @@
 									CONCEJALES
 								</a>
 								<ul class="dropdown-menu">
-									<li>
-										<a class="dropdown-item" th:href="@{/altaConcejal}">
-											ALTA CONCEJALES
-										</a>
-									</li>
+									<li><a class="dropdown-item" th:href="@{/altaConcejal }">ALTA CONCEJALES</a></li>
 									<li>
 										<hr class="dropdown-divider">
 									</li>
@@ -79,7 +76,7 @@
 								</ul>
 							</li>
 
-							
+
 							<li class="nav-item dropdown" sec:authorize="hasAnyAuthority('concejal','secretaria')">
 
 								<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
@@ -132,6 +129,12 @@
 											ORGANIZAR ORDEN DEL DIA
 										</a>
 									</li>
+
+									<li>
+										<hr class="dropdown-divider">
+									</li>
+									<li><a class="dropdown-item" th:href="@{/asistencias}">CONTROL DE ASISTENCIAS</a></li>
+
 								</ul>
 							</li>
 							<li class="nav-item">
@@ -148,4 +151,5 @@
 		</nav>
 	</nav>
 </body>
+
 </html>
