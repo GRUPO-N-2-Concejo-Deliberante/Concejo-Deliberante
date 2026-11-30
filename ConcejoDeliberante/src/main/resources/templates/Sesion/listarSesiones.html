@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{inicio/inicio :: head}">
+	<title>Sesiones</title>
+</head>
+
+<body>
+
+	<div th:replace="~{inicio/inicio :: inicio}"></div>
+	<div class="container mt-4 pt-5">
+		<h2 class="text-center mb-4">SESIONES</h2>
+		<div class="d-flex justify-content-between mb-3">
+			<h5>Listado de sesiones</h5>
+			<a th:href="@{/altaDetalle}" class="btn btn-secondary">
+				Volver al orden del día
+			</a>
+		</div>
+		<div class="table-responsive">
+			<table class="table table-bordered table-striped text-center">
+				<thead class="table-dark">
+					<tr>
+						<th>ID</th>
+						<th>Fecha</th>
+						<th>Hora de entrada</th>
+						<th>Hora de salida</th>
+						<th>Estado</th>
+						<th>Opciones</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr th:each="s : ${sesiones}">
+						<td th:text="${s.id}"></td>
+						<td th:text="${s.ordenDelDia.actividad.fecha}"></td>
+						<td th:text="${s.ordenDelDia.actividad.horaEntrada}"></td>
+						<td th:text="${s.ordenDelDia.actividad.horaSalida}"></td>
+						<td>
+							<span th:if="${s.estado == 'EN CURSO'}" class="badge bg-success">
+								EN CURSO
+							</span>
+							<span th:if="${s.estado == 'FINALIZADA'}" class="badge bg-secondary">
+								FINALIZADA
+							</span>
+						</td>
+						<td>
+							<form th:if="${s.estado == 'EN CURSO'}" th:action="@{/finalizarSesion}" method="post">
+								<input type="hidden" name="id" th:value="${s.id}">
+								<button type="submit" class="btn btn-danger btn-sm">
+									FINALIZAR SESIÓN
+								</button>
+							</form>
+							<span th:if="${s.estado == 'FINALIZADA'}" class="text-muted">
+								Sin opciones
+							</span>
+						</td>
+					</tr>
+					<tr th:if="${#lists.isEmpty(sesiones)}">
+						<td colspan="6">
+							No hay sesiones registradas.
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</body>
+</html>

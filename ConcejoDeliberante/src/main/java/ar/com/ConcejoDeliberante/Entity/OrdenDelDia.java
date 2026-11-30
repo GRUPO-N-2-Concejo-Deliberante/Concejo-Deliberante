@@ -15,7 +15,7 @@ import ar.com.ConcejoDeliberante.Entity.Actividad;
 import jakarta.persistence.OneToMany;
 
 @Entity
-public class DetalleActividad {
+public class OrdenDelDia {
 	@Id
 	@GeneratedValue (strategy = GenerationType.IDENTITY)
 	int id;
@@ -27,12 +27,12 @@ public class DetalleActividad {
 	@OneToMany(mappedBy = "detalle")
     List<DetalleArchivo> archivos = new ArrayList<>();
 
-	public DetalleActividad() {
+	public OrdenDelDia() {
 		
 	}
 
 
-	public DetalleActividad(int id, Actividad actividad, List<DetalleArchivo> archivos) {
+	public OrdenDelDia(int id, Actividad actividad, List<DetalleArchivo> archivos) {
 		this.id = id;
 		this.actividad = actividad;
 		this.archivos = archivos;

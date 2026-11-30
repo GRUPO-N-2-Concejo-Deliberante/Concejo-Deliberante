@@ -8,17 +8,17 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import ar.com.ConcejoDeliberante.Entity.Archivo;
-import ar.com.ConcejoDeliberante.Entity.DetalleActividad;
+import ar.com.ConcejoDeliberante.Entity.OrdenDelDia;
 import ar.com.ConcejoDeliberante.Service.IActivivdad;
 import ar.com.ConcejoDeliberante.Service.IArchivo;
-import ar.com.ConcejoDeliberante.Service.IDetalle;
+import ar.com.ConcejoDeliberante.Service.IOrdenDia;
 import ar.com.ConcejoDeliberante.Service.IDetalleArchivo;
 
 @Controller
-public class DetalleController {
+public class OrdenDiaController {
 
 	@Autowired
-	IDetalle detalleService;
+	IOrdenDia detalleService;
 	@Autowired
 	IActivivdad actividadService;
 	@Autowired
@@ -28,7 +28,7 @@ public class DetalleController {
 
 	@GetMapping("/altaDetalle")
 	public String cargaRol(Model model) {
-		DetalleActividad detalle = new DetalleActividad();
+		OrdenDelDia detalle = new OrdenDelDia();
 		model.addAttribute("detalle", detalle);
 		model.addAttribute("detalles", detalleService.listarDetalle());
 		model.addAttribute("actividades", actividadService.listarActividadad());
@@ -38,7 +38,7 @@ public class DetalleController {
 	}
 
 	@PostMapping("/guardarDetalle")
-	public String guardar(DetalleActividad detalle, @RequestParam("idArchivo") int idArchivo) {
+	public String guardar(OrdenDelDia detalle, @RequestParam("idArchivo") int idArchivo) {
 
 		Archivo archivo = archivoService.buscarPorId(idArchivo);
 

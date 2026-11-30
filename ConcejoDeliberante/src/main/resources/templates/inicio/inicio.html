@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head th:fragment="head">
 
@@ -42,12 +42,10 @@
 					</div>
 					<div class="offcanvas-body">
 						<ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
-							<li class="nav-item" sec:authorize="hasAnyAuthority('concejal','secretaria')">
-
+							<li class="nav-item" sec:authorize="hasAnyAuthority('concejal','secretaria','presidente')">
 								<a class="nav-link active" aria-current="page" th:href="@{/}">
 									INICIO
 								</a>
-
 							</li>
 							<li class="nav-item dropdown" sec:authorize="hasAuthority('secretaria')">
 
@@ -56,7 +54,11 @@
 									CONCEJALES
 								</a>
 								<ul class="dropdown-menu">
-									<li><a class="dropdown-item" th:href="@{/altaConcejal }">ALTA CONCEJALES</a></li>
+									<li>
+										<a class="dropdown-item" th:href="@{/altaConcejal}">
+											ALTA CONCEJALES
+										</a>
+									</li>
 									<li>
 										<hr class="dropdown-divider">
 									</li>
@@ -75,9 +77,8 @@
 									</li>
 								</ul>
 							</li>
-
-
-							<li class="nav-item dropdown" sec:authorize="hasAnyAuthority('concejal','secretaria')">
+							<li class="nav-item dropdown"
+								sec:authorize="hasAnyAuthority('concejal','secretaria','presidente')">
 
 								<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
 									aria-expanded="false">
@@ -86,13 +87,12 @@
 								<ul class="dropdown-menu">
 									<li>
 										<a class="dropdown-item" th:href="@{/altaArchivo}">
-											ALTA DE ARCHIVOS
+											SUBIR ARCHIVOS
 										</a>
 									</li>
 									<li sec:authorize="hasAuthority('secretaria')">
 										<hr class="dropdown-divider">
 									</li>
-
 									<li sec:authorize="hasAuthority('secretaria')">
 										<a class="dropdown-item" th:href="@{/altaTipo}">
 											ALTA DE TIPO DE ARCHIVOS
@@ -108,12 +108,10 @@
 									</li>
 								</ul>
 							</li>
-
 							<li class="nav-item dropdown" sec:authorize="hasAuthority('secretaria')">
-
 								<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
 									aria-expanded="false">
-									ACTIVIDADES / SESIONES
+									ACTIVIDADES
 								</a>
 								<ul class="dropdown-menu">
 									<li>
@@ -129,13 +127,28 @@
 											ORGANIZAR ORDEN DEL DIA
 										</a>
 									</li>
-
 									<li>
 										<hr class="dropdown-divider">
 									</li>
-									<li><a class="dropdown-item" th:href="@{/asistencias}">CONTROL DE ASISTENCIAS</a></li>
-
+									<li>
+										<a class="dropdown-item" th:href="@{/asistencias}">
+											CONTROL DE ASISTENCIAS
+										</a>
+									</li>
 								</ul>
+							</li>
+							<li class="nav-item"
+							    sec:authorize="hasAnyAuthority('concejal','presidente')">
+
+							    <a class="nav-link" th:href="@{/altaDetalle}">
+							        VER ORDEN DEL DIA
+							    </a>
+
+							</li>
+							<li class="nav-item" sec:authorize="hasAnyAuthority('presidente','secretaria')">
+								<a class="nav-link" th:href="@{/listarSesiones}">
+									SESIONES
+								</a>
 							</li>
 							<li class="nav-item">
 								<form th:action="@{/logout}" method="post">

@@ -3,12 +3,9 @@
 
 <head th:replace="~{inicio/inicio :: head}">
 </head>
-
 <body>
-
 	<div class="container" th:replace="~{inicio/inicio :: inicio}">
 	</div>
-
 	<div class="container mt-5">
 		<form th:action="@{/guardarDetalle}" th:object="${detalle}" method="post">
 			<div class="input-group container mt-4">
@@ -23,18 +20,16 @@
 			<div class="input-group container mt-4">
 				<span class="input-group-text">ARCHIVOS</span>
 				<select class="form-select" name="idArchivo" required>
-					<option alue="">SELECCIONA UN ARCHIVO</option>
+					<option value="">SELECCIONA UN ARCHIVO</option>
 					<option th:each="b : ${archivos}" th:value="${b.idArchivo}"
 						th:text="${b.concejal.nombre + ' - ' + b.tipoArchivo.nombre + ' - ' + b.nombre}">
 					</option>
 				</select>
 			</div>
 			<div class="container d-grid gap-2 mt-3">
-
 				<button class="btn btn-outline-success" type="submit">
 					GUARDAR
 				</button>
-
 			</div>
 		</form>
 		<div class="container pt-5">
@@ -44,6 +39,7 @@
 						<th scope="col">ID</th>
 						<th scope="col">FECHA</th>
 						<th scope="col">ARCHIVOS</th>
+						<th scope="col">OPCIONES</th>
 					</tr>
 				</thead>
 				<tbody class="table-group-divider">
@@ -55,7 +51,7 @@
 								<h2 class="accordion-header">
 									<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
 										th:data-bs-target="'#collapse' + ${d.id}" aria-expanded="false">
-										DETALLE DE ACTIVIDAD
+										ORDEN DEL DÍA
 									</button>
 								</h2>
 								<div th:id="'collapse' + ${d.id}" class="accordion-collapse collapse">
@@ -87,11 +83,20 @@
 								</div>
 							</div>
 						</td>
+						<td>
+							<div sec:authorize="hasAuthority('presidente')">
+							    <form th:action="@{/iniciarSesion}" method="post">
+							        <input type="hidden" name="idOrden" th:value="${d.id}">
+							        <button type="submit" class="btn btn-outline-primary">
+							            INICIAR SESIÓN
+							        </button>
+							    </form>
+							</div>
+						</td>
 					</tr>
 				</tbody>
 			</table>
 		</div>
 	</div>
 </body>
-
 </html>

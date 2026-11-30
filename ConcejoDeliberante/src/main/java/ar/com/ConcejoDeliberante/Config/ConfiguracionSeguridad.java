@@ -19,15 +19,27 @@ public class ConfiguracionSeguridad {
 	public SecurityFilterChain cadenaFiltrosSeguridad(HttpSecurity http) throws Exception {
 
 		http.authorizeHttpRequests(autorizacion -> autorizacion
+				.requestMatchers("/login", "/resources/**", "/css/**","/altaConcejal", "/guardarConcejal", "/altaSecretaria","/guardar", "/guardarSecretaria",
+						"/altaRol", "/js/**", "/img/**").permitAll()
 
-				.requestMatchers("/login", "/resourse/**", "/resources/**","/css/**", "/js/**", "/img/**", "/altaConcejal","/altaSecretaria", "/guardarConcejal", "/guardarSecretaria")
-				.permitAll()
+				.requestMatchers("/").hasAnyAuthority("concejal", "secretaria", "presidente")
 
-				.requestMatchers("/").hasAnyAuthority("concejal", "secretaria")
+				.requestMatchers("/altaArchivo", "/guardarArchivo")
+				.hasAnyAuthority("concejal", "secretaria", "presidente")
 
-				.requestMatchers("/altaArchivo", "/guardarArchivo").hasAnyAuthority("concejal", "secretaria")
+				.requestMatchers("/altaDetalle").hasAnyAuthority("secretaria", "concejal", "presidente")
 
-				.anyRequest().hasAuthority("secretaria"))
+				.requestMatchers("/guardarDetalle", "/eliminarArchivoDetalle").hasAnyAuthority("secretaria", "presidente")
+
+				.requestMatchers("/listarSesiones").hasAnyAuthority("secretaria", "presidente")
+
+				.requestMatchers("/iniciarSesion", "/finalizarSesion").hasAuthority("presidente")
+
+				.requestMatchers("/altaConcejal", "/guardarConcejal", "/altaSecretaria", "/guardarSecretaria",
+						"/altaRol", "/AltaActividad", "/altaTipo", "/altaComision", "/asistencias")
+				.hasAuthority("secretaria")
+
+				.anyRequest().authenticated())
 
 				.formLogin(formulario -> formulario.loginPage("/login").loginProcessingUrl("/login")
 						.defaultSuccessUrl("/", true).failureUrl("/login?error").permitAll())
@@ -36,4 +48,5 @@ public class ConfiguracionSeguridad {
 
 		return http.build();
 	}
+
 }
