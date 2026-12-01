@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{inicio/inicio :: head}">
+	<title>Votación de sesión</title>
+</head>
+
+<body>
+
+	<div th:replace="~{inicio/inicio :: inicio}"></div>
+
+	<div class="container mt-4 pt-5">
+
+		<h2 class="text-center mb-4">VOTACIÓN DE SESIÓN</h2>
+
+		<p>
+			<strong>Sesión N°:</strong>
+			<span th:text="${sesion.id}"></span>
+		</p>
+
+		<p>
+			<strong>Fecha:</strong>
+			<span th:text="${sesion.ordenDelDia.actividad.fecha}"></span>
+		</p>
+
+		<hr>
+
+		<h4 class="mb-3">Archivos de la Orden del Día</h4>
+
+		<div th:each="detalleArchivo : ${sesion.ordenDelDia.archivos}" class="card mb-3">
+
+			<div class="card-body">
+				<h5 th:text="${detalleArchivo.archivo.nombre}"></h5>
+				<p>
+					<strong>Estado:</strong>
+					<span th:text="${detalleArchivo.archivo.estado}"></span>
+				</p>
+
+				<div th:if="${sesion.estado == 'EN CURSO'
+                    and detalleArchivo.archivo.estado != 'SIN RESOLUCION'}">
+
+					<form th:action="@{/registrarVoto}" method="post">
+
+						<input type="hidden" name="idSesion" th:value="${sesion.id}">
+
+						<input type="hidden" name="idDetalleArchivo" th:value="${detalleArchivo.id}">
+
+						<p class="mt-3">Seleccione su voto:</p>
+
+						<button type="submit" name="voto" value="APROBADO" class="btn btn-success">
+							APROBADO
+						</button>
+
+						<button type="submit" name="voto" value="DESAPROBADO" class="btn btn-danger">
+							DESAPROBADO
+						</button>
+
+						<button type="submit" name="voto" value="A COMISION" class="btn btn-warning">
+							A COMISIÓN
+						</button>
+
+					</form>
+
+				</div>
+
+				<div th:if="${sesion.estado == 'EN CURSO'
+                    and detalleArchivo.archivo.estado == 'SIN RESOLUCION'}" sec:authorize="hasAnyAuthority('presidente')">
+
+					<hr>
+
+					<h6 class="text-danger">
+						La votación quedó empatada.
+					</h6>
+					<p>Como presidente, debe definir el resultado:</p>
+
+					<form th:action="@{/resolverEmpate}" method="post">
+
+						<input type="hidden" name="idSesion" th:value="${sesion.id}">
+
+						<input type="hidden" name="idDetalleArchivo" th:value="${detalleArchivo.id}">
+
+						<button type="submit" name="estado" value="APROBADO" class="btn btn-success">
+							APROBADO
+						</button>
+
+						<button type="submit" name="estado" value="DESAPROBADO" class="btn btn-danger">
+							DESAPROBADO
+						</button>
+
+						<button type="submit" name="estado" value="A COMISION" class="btn btn-warning">
+							A COMISIÓN
+						</button>
+
+					</form>
+
+				</div>
+				<div th:if="${sesion.estado == 'FINALIZADA'}">
+
+					<p class="text-muted mt-3">
+						La sesión ha finalizado.
+						Ya no se pueden registrar ni modificar votos.
+					</p>
+				</div>
+			</div>
+		</div>
+		<a th:href="@{/listarSesiones}" class="btn btn-secondary mt-3">
+			VOLVER
+		</a>
+	</div>
+</body>
+</html>

@@ -21,17 +21,18 @@ public class Voto {
     @JoinColumn(name = "id_detalle_archivo")
     DetalleArchivo detalleArchivo;
 
-    String decision;
+    String voto;
 
     public Voto() {
     }
 
-    public Voto(int id, Concejal concejal, DetalleArchivo detalleArchivo, String decision) {
-        this.id = id;
-        this.concejal = concejal;
-        this.detalleArchivo = detalleArchivo;
-        this.decision = decision;
-    }
+    public Voto(int id, Concejal concejal, DetalleArchivo detalleArchivo, String voto) {
+		super();
+		this.id = id;
+		this.concejal = concejal;
+		this.detalleArchivo = detalleArchivo;
+		this.voto = voto;
+	}
 
     public int getId() {
         return id;
@@ -57,12 +58,14 @@ public class Voto {
         this.detalleArchivo = detalleArchivo;
     }
 
-    public String getDecision() {
-        return decision;
-    }
+	public String getVoto() {
+		return voto;
+	}
 
-    public void setDecision(String decision) {
-        this.decision = decision;
-    }
+	public void setVoto(String voto) {
+		this.voto = voto;
+	}
+
+   
 }
 

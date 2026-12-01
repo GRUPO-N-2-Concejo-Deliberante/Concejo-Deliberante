@@ -8,7 +8,9 @@
 <body>
 
 	<div th:replace="~{inicio/inicio :: inicio}"></div>
+
 	<div class="container mt-4 pt-5">
+
 		<h2 class="text-center mb-4">SESIONES</h2>
 		<div class="d-flex justify-content-between mb-3">
 			<h5>Listado de sesiones</h5>
@@ -43,7 +45,12 @@
 							</span>
 						</td>
 						<td>
-							<form th:if="${s.estado == 'EN CURSO'}" th:action="@{/finalizarSesion}" method="post">
+							<a th:if="${s.estado == 'EN CURSO'}" th:href="@{/votarSesion(idSesion=${s.id})}"
+								class="btn btn-primary btn-sm">
+								VOTAR
+							</a>
+							<form th:if="${s.estado == 'EN CURSO'}" th:action="@{/finalizarSesion}" method="post"
+								class="d-inline">
 								<input type="hidden" name="id" th:value="${s.id}">
 								<button type="submit" class="btn btn-danger btn-sm">
 									FINALIZAR SESIÓN

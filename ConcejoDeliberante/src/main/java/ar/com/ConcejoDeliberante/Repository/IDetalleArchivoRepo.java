@@ -7,5 +7,5 @@ import ar.com.ConcejoDeliberante.Entity.DetalleArchivo;
 
 @Repository
 public interface IDetalleArchivoRepo extends JpaRepository<DetalleArchivo, Integer>{
-
+	DetalleArchivo findDetalleArchivoById(int id);
 }

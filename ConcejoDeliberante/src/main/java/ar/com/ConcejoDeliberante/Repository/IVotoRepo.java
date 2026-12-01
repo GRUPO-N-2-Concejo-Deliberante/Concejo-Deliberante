@@ -11,4 +11,6 @@ import java.util.List;
 @Repository
 public interface IVotoRepo extends JpaRepository<Voto, Integer>{
 	Voto findByConcejalAndDetalleArchivo(Concejal concejal, DetalleArchivo detalleArchivo);
+	
+	List<Voto> findByDetalleArchivoAndVoto(DetalleArchivo detalleArchivo, String voto);
 }

@@ -145,7 +145,7 @@
 							    </a>
 
 							</li>
-							<li class="nav-item" sec:authorize="hasAnyAuthority('presidente','secretaria')">
+							<li class="nav-item" sec:authorize="hasAnyAuthority('presidente','secretaria','concejal')">
 								<a class="nav-link" th:href="@{/listarSesiones}">
 									SESIONES
 								</a>
