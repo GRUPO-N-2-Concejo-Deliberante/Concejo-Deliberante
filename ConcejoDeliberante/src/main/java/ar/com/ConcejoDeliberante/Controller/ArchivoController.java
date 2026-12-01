@@ -43,17 +43,17 @@ public class ArchivoController {
     IActivivdad actividadService;
     
     @GetMapping("/altaArchivo")
-    public String mostrarFormulario(Model model, MultipartFile file) {
+    public String mostrarFormulario(Model model) {
 
         Archivo archivo = new Archivo();
+
         model.addAttribute("archivo", archivo);
         model.addAttribute("concejales", concejalesservice.concejales());
         model.addAttribute("archivos", archivoService.listar());
         model.addAttribute("tipos", tiposService.archivos());
         model.addAttribute("comisiones", comisionService.comisiones());
-        
-        return "Archivo/formulario"; 
 
+        return "Archivo/formulario";
     }
 
     @PostMapping("/guardarArchivo")
@@ -66,6 +66,7 @@ public class ArchivoController {
         }
         return "redirect:/altaArchivo";
     }
+
     @GetMapping("/busquedaArchivo")
 	public String resultadoBusqueda(String tipo, Model model) {
     	List<Archivo> archivosEncontrados = archivoService.porTipo(tipo);
@@ -121,4 +122,19 @@ public class ArchivoController {
 		model.addAttribute("fechas", archivoService.listar());
 	return "Archivo/busquedaArchivo";	
 	}
+
+    @GetMapping("/editarArchivo")
+    public String mostrarEdicion(@RequestParam("id") int id, Model model) {
+
+        Archivo archivo = archivoService.buscarPorId(id);
+
+        model.addAttribute("archivo", archivo);
+        model.addAttribute("archivos", archivoService.listar());
+        model.addAttribute("tipos", tiposService.archivos());
+        model.addAttribute("concejales", concejalesservice.concejales());
+        model.addAttribute("comisiones", comisionService.comisiones());
+
+        return "Archivo/formulario";
+    }
+
 }

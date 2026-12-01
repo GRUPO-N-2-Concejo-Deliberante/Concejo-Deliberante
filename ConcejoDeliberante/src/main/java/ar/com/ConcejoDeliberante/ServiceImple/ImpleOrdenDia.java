@@ -8,31 +8,31 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ar.com.ConcejoDeliberante.Entity.Archivo;
-import ar.com.ConcejoDeliberante.Entity.DetalleActividad;
+import ar.com.ConcejoDeliberante.Entity.OrdenDelDia;
 import ar.com.ConcejoDeliberante.Entity.DetalleArchivo;
-import ar.com.ConcejoDeliberante.Repository.IDetalleRepo;
+import ar.com.ConcejoDeliberante.Repository.IOrdenRepo;
 import ar.com.ConcejoDeliberante.Repository.IRepoActividad;
-import ar.com.ConcejoDeliberante.Service.IDetalle;
+import ar.com.ConcejoDeliberante.Service.IOrdenDia;
 import ar.com.ConcejoDeliberante.Service.IDetalleArchivo;
 import jakarta.transaction.Transactional;
 
 @Service
-public class ImpleDetalle implements IDetalle{
+public class ImpleOrdenDia implements IOrdenDia{
 	
 	
 	@Autowired
-	private IDetalleRepo detalleRepo;
+	private IOrdenRepo ordenRepo;
 	
 	@Autowired
     IDetalleArchivo detalleArchivoImple;
 
 	 @Override
-	    public void generarDetalle(DetalleActividad detalle, Archivo archivo) {
+	    public void generarDetalle(OrdenDelDia detalle, Archivo archivo) {
 
-	        DetalleActividad det =detalleRepo.findByActividad(detalle.getActividad());
+	        OrdenDelDia det =ordenRepo.findByActividad(detalle.getActividad());
 
 	        if (det == null) {
-	            detalleRepo.save(detalle);
+	            ordenRepo.save(detalle);
 	            det = detalle;
 	        }
 	        boolean existe = false;
@@ -51,15 +51,15 @@ public class ImpleDetalle implements IDetalle{
 	    }
 
 	@Override
-	public List<DetalleActividad> listarDetalle() {
+	public List<OrdenDelDia> listarDetalle() {
 		
-		return detalleRepo.findAll();
+		return ordenRepo.findAll();
 	}
 
 	@Override
-	public DetalleActividad porID(int id) {
+	public OrdenDelDia porID(int id) {
 		
-		return detalleRepo.findById(id);
+		return ordenRepo.findById(id);
 	}
 
 }

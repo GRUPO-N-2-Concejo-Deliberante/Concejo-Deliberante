@@ -4,13 +4,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 import ar.com.ConcejoDeliberante.Entity.Actividad;
-import ar.com.ConcejoDeliberante.Entity.DetalleActividad;
+import ar.com.ConcejoDeliberante.Entity.OrdenDelDia;
 import java.util.List;
 
 
 @Repository
-public interface IDetalleRepo extends JpaRepository<DetalleActividad, Integer> {
+public interface IOrdenRepo extends JpaRepository<OrdenDelDia, Integer> {
 	
-	DetalleActividad  findById(int id);
-	DetalleActividad  findByActividad(Actividad actividad);
+	OrdenDelDia  findById(int id);
+	OrdenDelDia  findByActividad(Actividad actividad);
 }

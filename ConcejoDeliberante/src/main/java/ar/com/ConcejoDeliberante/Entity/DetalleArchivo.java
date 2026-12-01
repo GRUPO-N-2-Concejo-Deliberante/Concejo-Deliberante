@@ -16,18 +16,16 @@ public class DetalleArchivo {
 
     @ManyToOne
     @JoinColumn(name = "id_detalle")
-    DetalleActividad detalle;
+    OrdenDelDia detalle;
 
     @ManyToOne
     @JoinColumn(name = "id_archivo")
     Archivo archivo;
 
 	public DetalleArchivo() {
-		super();
 	}
 
-	public DetalleArchivo(int id, DetalleActividad detalle, Archivo archivo) {
-		super();
+	public DetalleArchivo(int id, OrdenDelDia detalle, Archivo archivo) {
 		this.id = id;
 		this.detalle = detalle;
 		this.archivo = archivo;
@@ -41,11 +39,11 @@ public class DetalleArchivo {
 		this.id = id;
 	}
 
-	public DetalleActividad getDetalle() {
+	public OrdenDelDia getDetalle() {
 		return detalle;
 	}
 
-	public void setDetalle(DetalleActividad detalle) {
+	public void setDetalle(OrdenDelDia detalle) {
 		this.detalle = detalle;
 	}
 

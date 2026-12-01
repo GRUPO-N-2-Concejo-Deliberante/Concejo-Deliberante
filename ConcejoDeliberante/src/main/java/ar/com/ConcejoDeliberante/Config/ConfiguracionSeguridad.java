@@ -1,3 +1,4 @@
+
 package ar.com.ConcejoDeliberante.Config;
 
 import org.springframework.context.annotation.Bean;
@@ -20,15 +21,31 @@ public class ConfiguracionSeguridad {
 
 		http.authorizeHttpRequests(autorizacion -> autorizacion
 
-				.requestMatchers("/login", "/resourse/**", "/resources/**", "/css/**", "/js/**", "/img/**",
-						"/webjars/**")
+				.requestMatchers("/login", "/resources/**", "/css/**", "/altaConcejal", "/guardarConcejal",
+						"/altaSecretaria", "/guardar", "/guardarSecretaria", "/altaRol", "/js/**", "/img/**")
 				.permitAll()
 
-				.requestMatchers("/").hasAnyAuthority("concejal", "secretaria")
+				.requestMatchers("/").hasAnyAuthority("concejal", "secretaria", "presidente")
 
-				.requestMatchers("/altaArchivo", "/guardarArchivo").hasAnyAuthority("concejal", "secretaria")
+				.requestMatchers("/altaArchivo", "/guardarArchivo")
+				.hasAnyAuthority("concejal", "secretaria", "presidente")
 
-				.anyRequest().hasAuthority("secretaria"))
+				.requestMatchers("/altaDetalle").hasAnyAuthority("secretaria", "concejal", "presidente")
+
+				.requestMatchers("/guardarDetalle", "/eliminarArchivoDetalle")
+				.hasAnyAuthority("secretaria", "presidente")
+
+				.requestMatchers("/listarSesiones").hasAnyAuthority("secretaria", "presidente", "concejal")
+
+				.requestMatchers("/iniciarSesion", "/finalizarSesion").hasAuthority("presidente")
+
+				.requestMatchers("/resolverEmpate").hasAuthority("presidente")
+
+				.requestMatchers("/altaConcejal", "/guardarConcejal", "/altaSecretaria", "/guardarSecretaria",
+						"/altaRol", "/AltaActividad", "/altaTipo", "/altaComision", "/asistencias")
+				.hasAuthority("secretaria")
+
+				.anyRequest().authenticated())
 
 				.formLogin(formulario -> formulario.loginPage("/login").loginProcessingUrl("/login")
 						.defaultSuccessUrl("/", true).failureUrl("/login?error").permitAll())

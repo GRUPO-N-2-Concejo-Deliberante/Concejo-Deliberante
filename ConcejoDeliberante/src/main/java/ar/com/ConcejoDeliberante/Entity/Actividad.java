@@ -19,7 +19,6 @@ public class Actividad {
 	@GeneratedValue (strategy = GenerationType.IDENTITY)
 	 int id;
 	
-	
 	LocalTime horaEntrada;
 	LocalTime horaSalida;
 	Date fecha;
@@ -29,20 +28,13 @@ public class Actividad {
     private List<Asistencia> asistencias;
 	
 	@OneToMany(mappedBy = "actividad")
-    private List<DetalleActividad> detallesActividad;
-	
-	
-	
+    private List<OrdenDelDia> detallesActividad;
 	
 	public Actividad() {
 	}
 
-
-
-
 	public Actividad(int id, LocalTime horaEntrada, LocalTime horaSalida, Date fecha, String estado,
-			List<Asistencia> asistencias, List<DetalleActividad> detallesActividad) {
-		super();
+			List<Asistencia> asistencias, List<OrdenDelDia> detallesActividad) {
 		this.id = id;
 		this.horaEntrada = horaEntrada;
 		this.horaSalida = horaSalida;
@@ -139,14 +131,14 @@ public class Actividad {
 
 
 
-	public List<DetalleActividad> getDetallesActividad() {
+	public List<OrdenDelDia> getDetallesActividad() {
 		return detallesActividad;
 	}
 
 
 
 
-	public void setDetallesActividad(List<DetalleActividad> detallesActividad) {
+	public void setDetallesActividad(List<OrdenDelDia> detallesActividad) {
 		this.detallesActividad = detallesActividad;
 	}
 
