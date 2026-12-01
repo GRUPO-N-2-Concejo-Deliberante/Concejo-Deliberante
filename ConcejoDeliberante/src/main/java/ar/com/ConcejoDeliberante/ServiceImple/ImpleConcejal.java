@@ -79,7 +79,5 @@ public class ImpleConcejal implements IConcejal {
 		return conceRepo.findByid(id);
 	}
 
-	
-
 	}
 

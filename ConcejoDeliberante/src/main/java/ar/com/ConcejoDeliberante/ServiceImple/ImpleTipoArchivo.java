@@ -26,4 +26,6 @@ public class ImpleTipoArchivo implements ITipoArchivo{
 		
 		return tipoRepo.findAll();
 	}
+
+	
 }

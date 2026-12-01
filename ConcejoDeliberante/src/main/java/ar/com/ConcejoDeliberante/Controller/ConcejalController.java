@@ -75,4 +75,5 @@ public String bajaConcejal(Concejal concejal) {
 concejalServer.baja(concejal);
 return "redirect:/altaConcejal";
 }
+
 }

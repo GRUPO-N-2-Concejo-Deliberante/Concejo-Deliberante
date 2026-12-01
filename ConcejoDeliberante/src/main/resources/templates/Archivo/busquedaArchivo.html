@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{inicio/inicio :: head}"></head>
+
+<body>
+
+    <div class="container" th:replace="~{inicio/inicio :: inicio}"></div>
+
+    <div class="container mt-5 pt-3">
+
+        <form th:action="@{/busquedaArchivo}" method="get" class="mb-3">
+            <div class="input-group">
+                <select class="form-select" name="tipo">
+                    <option value="">SELECCIONA UN TIPO DE ARCHIVO</option>
+                    <option th:each="t : ${tipos}"
+                            th:value="${t.nombre}"
+                            th:text="${t.nombre}">
+                    </option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">BUSCAR</button>
+            </div>
+        </form>
+		
+        <form th:action="@{/busquedaConcejal}" method="get" class="mb-3">
+            <div class="input-group">
+                <select class="form-select" name="nombre">
+                    <option value="">SELECCIONA UN CONCEJAL</option>
+                    <option th:each="c : ${Concejales}"
+                            th:value="${c.nombre}"
+                            th:text="${c.nombre}">
+                    </option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">BUSCAR</button>
+            </div>
+        </form>
+
+        <form th:action="@{/busquedaComicion}" method="get" class="mb-3">
+            <div class="input-group">
+                <select class="form-select" name="nombre">
+                    <option value="">SELECCIONA UNA COMISION</option>
+                    <option th:each="c : ${comisiones}"
+                            th:value="${c.nombre}"
+                            th:text="${c.nombre}">
+                    </option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">BUSCAR</button>
+            </div>
+        </form>
+
+        <form th:action="@{/busquedaFecha}" method="get" class="mb-3">
+            <div class="input-group">
+                <select class="form-select" name="fecha">
+                    <option value="">SELECCIONA UNA FECHA</option>
+                    <option th:each="e : ${fechas}"
+                            th:value="${e.fecha}"
+                            th:text="${e.fecha}">
+                    </option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">BUSCAR</button>
+            </div>
+        </form>
+
+        <form th:action="@{/busquedaEstado}" method="get" class="mb-3">
+            <div class="input-group">
+                <select class="form-select" name="estado">
+                    <option value="">SELECCIONA UN ESTADO</option>
+                    <option th:each="e : ${estados}"
+                            th:value="${e.estado}"
+                            th:text="${e.estado}">
+                    </option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">BUSCAR</button>
+            </div>
+        </form>
+
+    </div>
+
+    <div class="container mt-5">
+        <table class="table">
+            <thead>
+                <tr style="text-align: center;">
+                    <th scope="col">ID</th>
+                    <th scope="col">CONCEJAL</th>
+                    <th scope="col">ASUNTO</th>
+                    <th scope="col">TIPO</th>
+                    <th scope="col">COMISION</th>
+                    <th scope="col">ESTADO</th>
+                    <th scope="col">ARCHIVO FISICO</th>
+                    <th scope="col">FECHA</th>
+                </tr>
+            </thead>
+
+            <tbody class="table-group-divider">
+                <tr th:each="a : ${archivos}" style="text-align: center;">
+                    <td th:text="${a.idArchivo}"></td>
+                    <td th:text="${a.concejal.nombre}"></td>
+                    <td th:text="${a.nombre}"></td>
+                    <td th:text="${a.tipoArchivo.nombre}"></td>
+                    <td th:text="${a.comision.nombre}"></td>
+                    <td th:text="${a.estado}"></td>
+                    <td th:text="${a.archivoFisico}"></td>
+                    <td th:text="${a.fecha}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

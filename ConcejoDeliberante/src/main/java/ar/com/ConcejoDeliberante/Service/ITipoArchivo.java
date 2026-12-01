@@ -6,4 +6,5 @@ import ar.com.ConcejoDeliberante.Entity.TipoArchivo;
 public interface ITipoArchivo {
 	void guarda (TipoArchivo tipo);
 	List<TipoArchivo> archivos();
+	
 }
